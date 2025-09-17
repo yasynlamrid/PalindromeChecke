@@ -1,15 +1,30 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Scanner scanner = new Scanner(System.in);
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        System.out.print("Enter a word or phrase: ");
+        String input = scanner.nextLine();
+
+
+        String word = input.toLowerCase().replaceAll("[^a-z]", "");
+
+        boolean palindrome = true;
+
+        for (int i = 0; i <= (word.length() - 1) / 2; i++) {
+            if (word.charAt(i) != word.charAt(word.length() - 1 - i)) {
+                palindrome = false;
+                break;
+            }
         }
+
+        if (palindrome) {
+            System.out.println("\"" + input + "\" is a palindrome");
+        } else {
+            System.out.println("\"" + input + "\" is not a palindrome");
+        }
+
+        scanner.close();
     }
 }
